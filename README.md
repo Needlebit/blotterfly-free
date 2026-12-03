@@ -2,13 +2,21 @@
 
 Blotterfly is a local-first desktop workspace by [NeedleBit](https://needlebit.dev/). Keep useful web applications on your Windows desktop and track work without a mandatory Blotterfly account.
 
-This repository is the official public binary distribution channel. The feature guide below describes version **0.1.163001 and later** (when available); earlier releases may lack these features. Check the release notes for your installed version.
+This repository is the official public binary distribution channel. The workspace feature guide applies to 0.1.163001 and later. Offline Portable is being added as a separate release asset in the next approved release; check available assets for your version.
 
 ## Download and update
 
-Get Setup.exe or the Portable.zip from [GitHub Releases](https://github.com/Needlebit/blotterfly-free/releases/latest). Windows x64 requires .NET 10 Desktop Runtime; web surfaces also require Microsoft Edge WebView2 Runtime. The ordinary installer and portable package are framework-dependent. The portable launcher and dependency helper can assist with missing runtimes; internet access may be required. Extract the portable archive before launching it.
+Choose the Windows x64 package from [GitHub Releases](https://github.com/Needlebit/blotterfly-free/releases/latest).
 
-For installed copies, open tray > Updates > Check updates, then Apply update and restart when the package is ready. Existing Development installations can choose the public Free source in Settings > Updates. Public beta builds are unsigned; Windows may show security warnings, and applying updates requires explicit user action. Portable copies are updated manually by downloading a newer archive. No public self-contained Offline Portable package is included.
+| Package | When to use |
+| --- | --- |
+| **Setup.exe** | Recommended for everyday use, installed application and update checks. |
+| **Portable.zip** | Run without installing Blotterfly; uses system .NET 10 Desktop and Evergreen WebView2. |
+| **Offline-Portable.zip** | Self-contained fallback for missing/broken runtimes, restricted installation access, or unreliable runtime downloads. Includes .NET 10 Desktop and Microsoft WebView2 Fixed Version; no separate runtime installation or download is needed. |
+
+The ordinary installer and portable package are smaller and use system runtimes. Their dependency helper can assist if a prerequisite is missing. Extract portable archives completely to a local writable folder. For Offline Portable, exit any existing Blotterfly instance, read the included runtime terms and notices, then run **Blotterfly Offline.cmd**. It does not install or repair system runtimes. It is much larger because the required runtimes are bundled; Fixed Version does not update itself, so download a fresh Offline Portable release regularly for browser and runtime security fixes. Offline means dependency-independent launch, not offline access to Google Calendar or other online sites.
+
+For installed copies, open tray > Updates > Check updates, then Apply update and restart when the package is ready. Existing Development installations can choose the public Free source in Settings > Updates. Public beta builds are unsigned; Windows may show security warnings, and applying updates requires explicit user action. Portable copies are updated manually by downloading a newer archive. The Offline Portable archive is separate from the ordinary updater and must also be replaced manually.
 
 ## Desktop workspace
 
@@ -51,7 +59,7 @@ Time Tracker is a built-in optional plugin included in this Free beta. Enable it
 
 Installed builds submit native Windows notifications for supported app actions such as timer completion and update availability/readiness; portable builds use a simpler tray notification fallback. Notification settings and Windows suppression still apply. Settings > General > Notifications offers a test; successful submission is not a guarantee that Windows displays a toast.
 
-Workspace settings, browser profiles and tracker history remain local to the app. Online websites use their own accounts, cookies and network services. No Blotterfly cloud account or usage telemetry is required. CSV export lets you retain completed time records.
+Workspace settings, browser profiles and tracker history remain local to the app. Online websites use their own accounts, cookies and network services. No Blotterfly cloud account or app usage telemetry is required. Microsoft runtimes are third-party components: WebView2 and Microsoft Defender SmartScreen may collect and transmit information to Microsoft, as described in the [Microsoft Privacy Statement](https://aka.ms/privacy) and [Edge privacy whitepaper](https://learn.microsoft.com/en-us/microsoft-edge/privacy-whitepaper#smartscreen). CSV export lets you retain completed time records.
 
 ## Beta limitations
 
