@@ -2,6 +2,10 @@
 
 Blotterfly is a local-first desktop workspace by [NeedleBit](https://needlebit.dev/). Keep useful web applications on your Windows desktop and track work without a mandatory Blotterfly account.
 
+![Blotterfly desktop workspace with Google Calendar and Time Tracker](Blotterfly.webp)
+
+*Blotterfly in action — Google Calendar desktop workspace with the integrated Time Tracker.*
+
 This repository is the official public binary distribution channel. The workspace feature guide applies to 0.1.163001 and later. Offline Portable is being added as a separate release asset in the next approved release; check available assets for your version.
 
 ## Download and update
