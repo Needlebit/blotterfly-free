@@ -1,17 +1,60 @@
 # Blotterfly Free
 
-Blotterfly is a Windows desktop workspace by [NeedleBit](https://needlebit.dev/), combining interactive web surfaces, Google Calendar and animated desktop scenes.
+Blotterfly is a local-first desktop workspace by [NeedleBit](https://needlebit.dev/). Keep useful web applications on your Windows desktop and track work without a mandatory Blotterfly account.
 
-This repository is the distribution channel for the Free edition. Installers, portable packages, update files and release notes will be available under [Releases](https://github.com/Needlebit/blotterfly-free/releases).
+This repository is the official public binary distribution channel. The feature guide below describes version **0.1.163001 and later** (when available); earlier releases may lack these features. Check the release notes for your installed version.
 
-## Status
+## Download and update
 
-Public releases are not yet available.
+Get Setup.exe or the Portable.zip from [GitHub Releases](https://github.com/Needlebit/blotterfly-free/releases/latest). Windows x64 requires .NET 10 Desktop Runtime; web surfaces also require Microsoft Edge WebView2 Runtime. The ordinary installer and portable package are framework-dependent. The portable launcher and dependency helper can assist with missing runtimes; internet access may be required. Extract the portable archive before launching it.
 
-## Platform
+For installed copies, open tray > Updates > Check updates, then Apply update and restart when the package is ready. Existing Development installations can choose the public Free source in Settings > Updates. Public beta builds are unsigned; Windows may show security warnings, and applying updates requires explicit user action. Portable copies are updated manually by downloading a newer archive. No public self-contained Offline Portable package is included.
 
-The initial release targets Windows x64 and uses the .NET 10 Desktop Runtime and Microsoft Edge WebView2 Runtime.
+## Desktop workspace
 
-## Distribution
+- Multiple independently configured frames across displays, or shared content in duplicate mode. Add, select, show, hide, resize, lock and reload a frame from tray > Displays.
+- Desktop-active (interactive), desktop-passive (click-through) and experimental behind-desktop-icons modes. Choose placement per frame; native behavior depends on the Windows shell. Restore interaction through Displays > frame > Show / activate.
+- Google Calendar, configured websites and built-in native/offline Web Fixture scenes. Website main navigation is limited to the configured host and its subdomains; Google Calendar has a separate provider navigation policy.
+- Windows-themed light/dark settings, per-frame transparency and title controls, startup registration, taskbar visibility, day-of-month tray icon, and configurable tray click/double-click actions.
+- Settings and Time Tracker are constrained to the monitor work area with scrolling on small displays. If WebView2 fails to initialize, the affected frame shows an interactive recovery message instead of changing saved layout preferences; reload after installing or repairing the runtime.
 
-Application source code is not published in this repository. Licensing and third-party notices will accompany the distributed releases.
+## Tray menu
+
+- **Displays:** each frame's visibility, mode, layout lock, size, title, reload and removal; add a frame on a connected screen.
+- **Plugin actions:** Google Calendar shortcuts, Time Tracker, Start Tracking / Stop Tracking, and pending session review when applicable.
+- **Settings:** Open Settings and quick switches for startup, taskbar, date, app notifications, Windows Focus tracking and update preferences.
+- **Plugins:** enable or disable built-in modules without restarting. Existing preferences and profiles are retained.
+- **Updates:** check for updates and apply a verified ready update.
+- **Exit:** close Blotterfly.
+
+Developer Tools are reserved for authorized Development sessions, not part of the public feature offer.
+
+## Google Calendar
+
+Select Google Calendar as the frame provider in Settings. Sign in through the embedded website; supported account popups use that frame's existing isolated browser profile. Open the desktop calendar or the ordinary system browser from the provider's menu. Notification permissions are managed in the frame settings; browser notifications remain browser-owned and depend on Windows and Google Calendar settings.
+
+Calendar drafts from Time Tracker use the existing signed-in Google Calendar web profile. No separate Google API OAuth connection, structured event synchronization or automatic event save is provided.
+
+## Time Tracker
+
+Time Tracker is a built-in optional plugin included in this Free beta. Enable it in Plugins if necessary.
+
+- Start Tracking directly from the tray: No limit, 15/25/30/45/60/90 min; Custom opens the tracker for a manually entered duration of 1–1440 minutes. Stop Tracking ends an active session. The editor has one Start/Stop timer and remembers the selected duration.
+- Track Windows Focus sessions when supported and enabled. Start Windows Focus yourself with Win+N > Focus. A local Blotterfly timer does **not** start Windows Focus or silence system notifications.
+- View current elapsed time, timed-session remaining time, today's recorded duration, session history and Pending only. Add or edit retrospective intervals, date and times, project, task and description; export completed intervals as CSV.
+- Work intervals are recorded in local SQLite. Sleep/restart gaps are not counted as continuous work; sessions crossing local midnight can be represented by separate daily intervals. Review separate intervals individually.
+- Save to Locally or Google Calendar (Ctrl+S also saves). Local-only review requires a task or description. Calendar saves locally first, then opens a prefilled event draft for the user to save.
+- **In calendar** is explicit user confirmation, not verified remote synchronization. Confirm only after actually saving in Google Calendar. Open draft is available for saved, unconfirmed intervals; confirmation hides it. Clearing confirmation reopens pending review but does not delete a Google event. Editing a confirmed local record does not update its remote event.
+- Optional completion notification, automatic opening of the calendar draft after stopping, and review prompt. Tray priority: running timer, brief completion check, pending session count, then date/brand. Click an attention indicator to review pending sessions.
+
+## Notifications and privacy
+
+Installed builds submit native Windows notifications for supported app actions such as timer completion and update availability/readiness; portable builds use a simpler tray notification fallback. Notification settings and Windows suppression still apply. Settings > General > Notifications offers a test; successful submission is not a guarantee that Windows displays a toast.
+
+Workspace settings, browser profiles and tracker history remain local to the app. Online websites use their own accounts, cookies and network services. No Blotterfly cloud account or usage telemetry is required. CSV export lets you retain completed time records.
+
+## Beta limitations
+
+This is a public beta, not a production compatibility guarantee. The Windows CI checks core-only builds, window-engine, settings, plugin-host and tracker regressions, packaging and release checksums. Real-device acceptance of desktop placement, mixed DPI, sign-in, notification delivery and calendar handoffs remains ongoing. Behind-icons placement depends on Explorer. Structured calendar event sync, meeting-link actions, transcription, AI features, enterprise management and third-party plugin installation are not included.
+
+The public distribution repository contains binaries and documentation, not the private application source. Third-party notices, dependency inventory and SHA256 checksums accompany releases.
